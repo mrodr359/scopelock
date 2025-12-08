@@ -1,0 +1,40 @@
+{
+  "project": {
+    "id": "scopelock-dev",
+    "supabase_version": "15",
+    "name": "ScopeLock"
+  },
+  "api": {
+    "enabled": true,
+    "schemas": {
+      "graphql": true,
+      "rest": true
+    }
+  },
+  "db": {
+    "realtime": {
+      "enabled": true
+    }
+  },
+  "auth": {
+    "enable_signup": true,
+    "enable_anonymous_signin": false,
+    "providers": {
+      "email": {
+        "enabled": true
+      },
+      "google": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      }
+    }
+  },
+  "functions": [
+    {
+      "slug": "stripe-webhook",
+      "verify_jwt": false
+    }
+  ]
+}
