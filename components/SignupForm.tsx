@@ -54,13 +54,25 @@ export function SignupForm({ onSuccess }: SignupFormProps) {
         return;
       }
 
+      // Sign in immediately after signup to establish session
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (signInError) {
+        setError(signInError.message);
+        setLoading(false);
+        return;
+      }
+
       const { error: agencyError } = await supabase
         .from("agency")
         .insert({
           id: data.user.id,
           name: agencyName,
           default_hourly_rate_cents: 12000,
-        });
+        } as any);
 
       if (agencyError) {
         setError(agencyError.message);

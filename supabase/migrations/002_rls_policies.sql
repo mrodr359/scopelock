@@ -13,6 +13,10 @@ CREATE POLICY "Users can view own agency"
   ON agency FOR SELECT
   USING (auth.uid() = id);
 
+CREATE POLICY "Users can create own agency"
+  ON agency FOR INSERT
+  WITH CHECK (auth.uid() = id);
+
 CREATE POLICY "Users can update own agency"
   ON agency FOR UPDATE
   USING (auth.uid() = id);
