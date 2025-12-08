@@ -85,3 +85,7 @@ Deliverable: Live at https://scopelock.app with Stripe live mode, zero technical
 - Every new idea goes into ICEBERG.md
 
 We ship clean, we ship profitable, we ship on time.
+
+## Hotfixes
+
+- [ ] Success celebration banner + confetti after payment
