@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase-server";
 import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/DashboardHeader";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -19,32 +21,29 @@ export default async function DashboardPage() {
     .single();
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">
-          {agency?.name || "Dashboard"}
-        </h1>
-        <p className="mt-2 text-lg text-slate-600">
-          Manage your scope and protect your margins
-        </p>
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      <DashboardHeader agencyName={agency?.name || "Dashboard"} />
+      
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <WelcomeBanner agencyName={agency?.name || ""} />
+        
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="rounded-lg border border-slate-200 bg-white p-6">
+            <p className="text-sm text-slate-600">Total $ Protected</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">$0.00</p>
+          </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border border-slate-200 bg-white p-6">
-          <p className="text-sm text-slate-600">Total $ Protected</p>
-          <p className="mt-2 text-3xl font-bold text-slate-900">$0.00</p>
-        </div>
+          <div className="rounded-lg border border-slate-200 bg-white p-6">
+            <p className="text-sm text-slate-600">Active Projects</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">0</p>
+          </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-6">
-          <p className="text-sm text-slate-600">Active Projects</p>
-          <p className="mt-2 text-3xl font-bold text-slate-900">0</p>
+          <div className="rounded-lg border border-slate-200 bg-white p-6">
+            <p className="text-sm text-slate-600">Avg Scope Complete</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">0%</p>
+          </div>
         </div>
-
-        <div className="rounded-lg border border-slate-200 bg-white p-6">
-          <p className="text-sm text-slate-600">Avg Scope Complete</p>
-          <p className="mt-2 text-3xl font-bold text-slate-900">0%</p>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }

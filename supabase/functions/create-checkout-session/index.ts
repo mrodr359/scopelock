@@ -71,7 +71,7 @@ async function createCheckoutSession(req: Request): Promise<Response> {
         mode: "subscription",
         customer_email: user.email || "",
         client_reference_id: user.id,
-        success_url: `${req.headers.get("origin")}/dashboard`,
+        success_url: `${req.headers.get("origin")}/dashboard?from=checkout`,
         cancel_url: `${req.headers.get("origin")}/checkout`,
       }).toString(),
     });

@@ -79,6 +79,7 @@ No substitutions or alternates permitted.
 21. Write tests FIRST when touching money, authentication, PM integrations, or webhooks.
 22. Commit messages MUST follow Conventional Commits.
 23. Every commit MUST reference the SPEC.md section it implements.
+24. Commit messages MUST NOT include AI agent co-authors or AI tool references.
 
 ---
 
